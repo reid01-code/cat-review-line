@@ -3,7 +3,7 @@
 // $MAKEFUN_OUTPUT_DIR/entry.txt, then reads it back and verifies it
 // byte-for-byte before printing it.
 
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
@@ -40,6 +40,8 @@ if (!outDir) {
 
 const outPath = join(outDir, "entry.txt");
 const contents = LINE + "\n";
+// Create the output directory first: the runner's /output may not exist yet.
+mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, contents, "utf8");
 
 // Read back and verify the file is exactly what we intended.
